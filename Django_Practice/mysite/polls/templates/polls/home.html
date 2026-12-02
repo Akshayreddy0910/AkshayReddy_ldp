@@ -1,0 +1,31 @@
+{% extends "polls/base.html" %}
+{% block title %}
+    {{ page_title }}
+{% endblock %}
+{% block content %}
+<h2>{{ page_title }}</h2>
+<p>Welcome, {{ student_name }}!</p>
+<p>Built-in filter example: {{ page_title|title }}</p>
+<p>Current time: {{ current_time|date:"d M Y, H:i" }}</p>
+<h3>Topics</h3>
+<ul>
+    {% for topic in topics %}
+        <li>{{ forloop.counter }}. {{ topic }}</li>
+    {% empty %}
+        <li>No topics yet.</li>
+    {% endfor %}
+</ul>
+
+{% if topics %}
+    <p>Topics are available.</p>
+{% else %}
+    <p>No topics found.</p>
+{% endif %}
+
+<p>
+    <a href="{% url 'polls:article' article_year article_month article_slug %}">
+        Example article
+    </a>
+</p>
+
+{% endblock %}
