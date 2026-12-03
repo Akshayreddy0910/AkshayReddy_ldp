@@ -1,12 +1,15 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Django Practice{% endblock %}</title>
 </head>
 <body>
-<header>
-    <h1>Django Practice</h1>
+
+    <header>
+        <h1>Django Practice</h1>
+    </header>
 
     <nav>
         <a href="{% url 'polls:home' %}">Home</a> |
@@ -14,17 +17,15 @@
         <a href="{% url 'polls:about' %}">About</a> |
         <a href="{% url 'polls:reverse_demo' %}">Reverse Demo</a>
     </nav>
-</header>
+    <hr>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <hr>
+    <footer>
+        <p>Django Practice Project</p>
+    </footer>
 
-<hr>
-<main>
-    {% block content %}
-    {% endblock %}
-</main>
-<hr>
-
-<footer>
-    <small>Django Views, URLs and Templates practice</small>
-</footer>
 </body>
 </html>
