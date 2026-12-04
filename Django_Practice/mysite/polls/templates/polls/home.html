@@ -1,11 +1,8 @@
 {% extends "polls/base.html" %}
-{% block title %}
-    {{ page_title }}
-{% endblock %}
+{% block title %}{{ page_title }}{% endblock %}
 {% block content %}
 <h2>{{ page_title }}</h2>
 <p>Welcome, {{ student_name }}!</p>
-<p>Built-in filter example: {{ page_title|title }}</p>
 <p>Current time: {{ current_time|date:"d M Y, H:i" }}</p>
 <h3>Topics</h3>
 <ul>
@@ -15,17 +12,21 @@
         <li>No topics yet.</li>
     {% endfor %}
 </ul>
-
 {% if topics %}
     <p>Topics are available.</p>
 {% else %}
     <p>No topics found.</p>
 {% endif %}
-
 <p>
     <a href="{% url 'polls:article' article_year article_month article_slug %}">
         Example article
     </a>
 </p>
-
+<h3>Serialization</h3>
+<ul>
+    <li><a href="{% url 'polls:students_json' %}">Students JSON</a></li>
+    <li><a href="{% url 'polls:students_json_selected' %}">Students Selected Fields JSON</a></li>
+    <li><a href="{% url 'polls:students_xml' %}">Students XML</a></li>
+    <li><a href="{% url 'polls:courses_json' %}">Courses JSON</a></li>
+</ul>
 {% endblock %}

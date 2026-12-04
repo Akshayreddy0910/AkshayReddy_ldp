@@ -2,7 +2,6 @@ from datetime import datetime
 from django.http import Http404, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse
-
 from .constants import (
     PAGE_TITLE,
     STUDENT_NAME,
@@ -14,8 +13,12 @@ from .constants import (
     ERROR_QUESTION_ID,
     INDEX_MESSAGE,
     ERROR_MESSAGE,
+    TOPIC_MESSAGE,
+    DATETIME_HEADING,
+    REVERSE_MESSAGE,
 )
-
+from .models import Student, Course
+from .serialization_utils import serialize_data
 
 def home(request):
     context = {
@@ -30,20 +33,19 @@ def home(request):
 
     return render(request, "polls/home.html", context)
 
-
 def index(request):
     return HttpResponse(INDEX_MESSAGE)
-
 
 def about(request):
     return render(request, "polls/about.html")
 
-
 def current_datetime(request):
-    return HttpResponse(
-        f"<h1>Current date and time</h1><p>{datetime.now()}</p>"
+    response = (
+        f"<h1>{DATETIME_HEADING}</h1>"
+        f"<p>{datetime.now()}</p>"
     )
 
+    return HttpResponse(response)
 
 def question_detail(request, question_id):
     if question_id == ERROR_QUESTION_ID:
@@ -55,10 +57,8 @@ def question_detail(request, question_id):
         {"question_id": question_id}
     )
 
-
 def topic_detail(request, slug):
-    return HttpResponse(f"Topic slug received: {slug}")
-
+    return HttpResponse(TOPIC_MESSAGE.format(slug))
 
 def article(request, year, month, slug):
     context = {
@@ -69,7 +69,6 @@ def article(request, year, month, slug):
 
     return render(request, "polls/article.html", context)
 
-
 def reverse_demo(request):
     generated_url = reverse(
         "polls:question_detail",
@@ -77,5 +76,45 @@ def reverse_demo(request):
     )
 
     return HttpResponse(
-        f"URL generated with reverse(): {generated_url}"
+        REVERSE_MESSAGE.format(generated_url)
+    )
+
+
+
+def students_json(request):
+    data = serialize_data(Student.objects.all())
+
+    return HttpResponse(
+        data,
+        content_type="application/json"
+    )
+
+def students_json_selected(request):
+    data = serialize_data(
+        Student.objects.all(),
+        fields=["full_name", "email", "age"]
+    )
+
+    return HttpResponse(
+        data,
+        content_type="application/json"
+    )
+
+def students_xml(request):
+    data = serialize_data(
+        Student.objects.all(),
+        output_format="xml"
+    )
+
+    return HttpResponse(
+        data,
+        content_type="application/xml"
+    )
+
+def courses_json(request):
+    data = serialize_data(Course.objects.all())
+
+    return HttpResponse(
+        data,
+        content_type="application/json"
     )
